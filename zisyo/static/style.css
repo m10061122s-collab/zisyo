@@ -1,0 +1,22 @@
+/* スマホ向け（画面幅600px以下） */
+@media screen and (max-width: 600px) {
+    body {
+        margin: 10px;
+    }
+
+    input, textarea {
+        width: 100%;   /* 幅いっぱいに */
+        font-size: 16px;
+    }
+
+    #language-buttons button {
+        padding: 8px 5px;
+        margin: 3px 0;
+        width: 100%;  /* ボタンも縦並び */
+    }
+
+    .codeBox {
+        padding: 8px;
+        font-size: 14px;
+    }
+}

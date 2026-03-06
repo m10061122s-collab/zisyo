@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>コード一覧</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+#language-buttons button {
+    margin: 5px;
+    padding: 5px 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>コード一覧</h1>
+<a href="/">ホーム</a>
+<hr>
+
+<!-- 言語ボタン -->
+<div id="language-buttons">
+    <button onclick="filterLanguage('Python')">Python</button>
+    <button onclick="filterLanguage('Java')">Java</button>
+    <button onclick="filterLanguage('JavaScript')">JavaScript</button>
+    <button onclick="filterLanguage('SQL')">SQL</button>
+    <button onclick="filterLanguage('HTML')">HTML</button>
+    <button onclick="filterLanguage('CSS')">CSS</button>
+    <button onclick="filterLanguage('用語')">用語</button>
+    <button onclick="filterLanguage('all')">全て</button>
+</div>
+
+<!-- 検索 -->
+<input type="text" id="search" placeholder="タイトル検索">
+<button onclick="applySearch()">検索</button>
+<hr>
+
+<div id="list"></div>
+
+<script>
+let allCodes = []; // 全てのコードを保存
+
+// 初回ロード
+function loadCodes(){
+    fetch("/codes")
+    .then(res => res.json())
+    .then(data => {
+        allCodes = data;
+        displayCodes(allCodes);
+    });
+}
+
+// 表示関数
+function displayCodes(codes){
+    const list = document.getElementById("list");
+    list.innerHTML = "";
+
+    if(codes.length === 0){
+        list.innerHTML = "<p>コードが見つかりません</p>";
+        return;
+    }
+
+    codes.forEach(c => {
+        list.innerHTML += `
+        <div class="codeBox">
+            <b>${c.language}</b> - ${c.title}<br>
+            <pre>${c.code}</pre>
+            <p>${c.description}</p>
+        </div>
+        `;
+    });
+}
+
+// 言語フィルタ
+function filterLanguage(lang){
+    if(lang === 'all'){
+        displayCodes(allCodes);
+    } else {
+        const filtered = allCodes.filter(c => c.language === lang);
+        displayCodes(filtered);
+    }
+}
+
+// タイトル検索
+function applySearch(){
+    const keyword = document.getElementById("search").value.trim().toLowerCase();
+    if(keyword === ""){
+        displayCodes(allCodes);
+        return;
+    }
+    const filtered = allCodes.filter(c => c.title.toLowerCase().includes(keyword));
+    displayCodes(filtered);
+}
+
+loadCodes();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>コード追加</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h1>コード追加</h1>
+
+<a href="/">ホーム</a>
+<hr>
+
+<form onsubmit="event.preventDefault(); addCode();">
+
+<!-- 言語 -->
+<label for="language">言語：</label><br>
+<input id="language" placeholder="例: Python"><br><br>
+
+<!-- タイトル -->
+<label for="title">タイトル：</label><br>
+<input id="title" placeholder="例: for文"><br><br>
+
+<!-- コード -->
+<label for="code">コード：</label><br>
+<textarea id="code" placeholder="例: for i in range(5): ..."></textarea><br><br>
+
+<!-- 説明 -->
+<label for="description">説明：</label><br>
+<textarea id="description" placeholder="例: 繰り返し処理"></textarea><br><br>
+
+<button type="submit">保存</button>
+
+</form>
+
+<script>
+function addCode(){
+    const data = {
+        language: document.getElementById("language").value,
+        title: document.getElementById("title").value,
+        code: document.getElementById("code").value,
+        description: document.getElementById("description").value
+    };
+
+    fetch("/add", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    }).then(() => {
+        alert("保存しました");
+        // 入力欄をリセット
+        document.getElementById("language").value = "";
+        document.getElementById("title").value = "";
+        document.getElementById("code").value = "";
+        document.getElementById("description").value = "";
+    });
+}
+</script>
+
+</body>
+</html>
